@@ -1,0 +1,6 @@
+import {readFile,mkdir,writeFile,rm,cp} from "node:fs/promises";
+const names={"editor.html":"text/html; charset=utf-8","editor.css":"text/css; charset=utf-8","editor.js":"text/javascript; charset=utf-8","editor-preview.html":"text/html; charset=utf-8","editor-preview.js":"text/javascript; charset=utf-8","preview-frame.css":"text/css; charset=utf-8","preview-frame.js":"text/javascript; charset=utf-8","shared.css":"text/css; charset=utf-8","public.css":"text/css; charset=utf-8","public.js":"text/javascript; charset=utf-8","admin.css":"text/css; charset=utf-8","admin.js":"text/javascript; charset=utf-8","admin.html":"text/html; charset=utf-8","logo.png":"image/png","example-before.webp":"image/webp","example-after.webp":"image/webp"};
+const assets={};for(const [name,type] of Object.entries(names)){const file=await readFile("src/"+name);assets["/"+name]={type,...(type.startsWith("text/")?{text:file.toString("utf8")}:{data:file.toString("base64")})}}
+const worker=await readFile("src/worker.js","utf8");
+await rm("dist",{recursive:true,force:true});await mkdir("dist/server",{recursive:true});
+await cp("drizzle","dist/drizzle",{recursive:true});await writeFile("dist/server/index.js","const ASSETS="+JSON.stringify(assets)+";\n"+worker);

@@ -1,0 +1,14 @@
+{
+  "name": "chisto-i-svetlo-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cleaning services website and visual content management demo",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "dev": "npm run build && npx wrangler dev --config wrangler.example.jsonc",
+    "db:local": "npx wrangler d1 migrations apply DB --local --config wrangler.example.jsonc"
+  },
+  "engines": { "node": ">=20" }
+}
